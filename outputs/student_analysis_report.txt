@@ -1,0 +1,19 @@
+STUDENT PERFORMANCE ANALYSIS REPORT
+========================================
+
+Total Students: 15
+Average Percentage: 77.20%
+Highest Percentage: 94.33%
+Average Attendance: 84.00%
+
+Subject Wise Average Marks:
+Math: 75.60
+Science: 78.80
+English: 77.20
+
+Topper: Meera
+Topper Percentage: 94.33%
+
+Pass/Fail Count:
+Result
+Pass    15
