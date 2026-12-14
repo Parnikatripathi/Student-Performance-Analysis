@@ -1,64 +1,100 @@
-
 # Student Performance Analysis System
 
 ## Project Overview
-This project analyzes student academic performance
-using Python, SQL, Pandas and Matplotlib.
+The Student Performance Analysis System is a data analytics project developed using Python, Pandas, SQL, Matplotlib, and SQLite.
 
-The main objective is to evaluate student performance,
-identify top-performing students and compare subject-wise
-and gender-wise academic results.
+The project analyzes student academic performance, attendance, study hours, grades, and subject-wise results to generate meaningful insights.
+
+**Note:** This project uses a synthetic dataset created for learning and portfolio purposes.
+
+## Dataset
+- Total Records: 200 students
+- Original Columns: 10
+- Cleaned and Processed Columns: 19
+- File Format: CSV
 
 ## Technologies Used
 - Python
 - Pandas
-- SQL (SQLite)
+- SQL
+- SQLite
 - Matplotlib
-- VS Code
+- Excel/CSV
 
-## Project Features
-1. Dataset loading and exploration
+## Key Features
+1. Dataset generation and data exploration
 2. Data cleaning and preprocessing
-3. Missing values and duplicate checking
+3. Missing value and duplicate checking
 4. Total marks and percentage calculation
-5. Pass and Fail classification
-6. SQL database creation
-7. SQL queries for student analysis
-8. Subject-wise performance comparison
-9. Top 5 student identification
-10. Data visualization and dashboard
-11. Automated analysis report
+5. Grade classification
+6. Subject-wise performance analysis
+7. Student support status identification
+8. SQL queries for advanced analysis
+9. Data visualization and dashboard creation
+10. Automated analysis report generation
 
 ## Project Structure
+```text
+Student Performance Analysis/
+│
+├── data/
+│   ├── students.csv
+│   └── students_backup.csv
+│
+├── outputs/
+│   ├── cleaned_students.csv
+│   ├── student_dashboard.png
+│   ├── student_database.db
+│   └── student_analysis_report.txt
+│
+├── generate_dataset.py
+├── main.py
+├── analysis.py
+├── database.py
+├── visualization.py
+├── dashboard.py
+├── report.py
+├── README.md
+└── requirements.txt
+```
 
-- data/ - Raw student dataset
-- outputs/ - Cleaned data, database and graphs
-- main.py - Dataset loading
-- analysis.py - Data cleaning and analysis
-- database.py - SQL database and queries
-- visualization.py - Data visualization
-- dashboard.py - Performance dashboard
-- report.py - Final analysis report
+## How to Run the Project
 
-## How to Run
+Install dependencies:
 
-1. Clone the repository.
-2. Install required libraries.
-3. Run main.py.
-4. Run analysis.py.
-5. Run database.py.
-6. Run visualization.py.
-7. Run dashboard.py.
-8. Run report.py.
+```bash
+pip install -r requirements.txt
+```
 
-## Key Insights
-- Average Mathematics marks: 75.60
-- Average Science marks: 78.80
-- Average English marks: 77.20
-- Top-performing student: Meera
-- Highest percentage: 94.33%
+Run the Python files in this order:
+
+```bash
+python generate_dataset.py
+python main.py
+python analysis.py
+python database.py
+python visualization.py
+python dashboard.py
+python report.py
+```
+
+## Key Analysis
+- Analyzed 200 student records.
+- Calculated average percentage and attendance.
+- Identified top-performing students.
+- Analyzed grade distribution.
+- Compared subject-wise average marks.
+- Examined study categories and student support status.
+- Generated six dashboard visualizations.
+
+## Output
+The project generates:
+- Cleaned student dataset
+- SQLite database
+- Six visualization charts
+- Student performance dashboard
+- Automated text analysis report
 
 ## Conclusion
-This project demonstrates practical skills in
-data cleaning, SQL querying, data analysis and
-data visualization.
+This project demonstrates practical skills in data cleaning, data analysis, SQL querying, data visualization, and report generation using Python.
+

@@ -1,19 +1,55 @@
+
+========================================
 STUDENT PERFORMANCE ANALYSIS REPORT
 ========================================
 
-Total Students: 15
-Average Percentage: 77.20%
-Highest Percentage: 94.33%
-Average Attendance: 84.00%
+1. GENERAL INFORMATION
 
-Subject Wise Average Marks:
-Math: 75.60
-Science: 78.80
-English: 77.20
+Total Students: 200
+Average Percentage: 69.39%
+Average Attendance: 75.60%
 
-Topper: Meera
-Topper Percentage: 94.33%
+2. TOP PERFORMER
 
-Pass/Fail Count:
-Result
-Pass    15
+Student Name: Pooja_153
+Percentage: 100.00%
+Grade: A
+
+3. SUBJECT-WISE AVERAGE MARKS
+
+Mathematics: 69.56
+Science: 69.81
+English: 68.80
+
+4. GRADE DISTRIBUTION
+
+Grade
+A    24
+B    34
+C    42
+D    40
+E    56
+F     4
+
+5. STUDENT SUPPORT STATUS
+
+At-Risk Students: 108
+Good Students: 92
+
+6. STUDY CATEGORY ANALYSIS
+
+Study_Category
+High      71.16
+Low       64.72
+Medium    71.09
+
+7. FINAL OBSERVATIONS
+
+- The dataset contains 200 student records.
+- The highest percentage is 100.00%.
+- 108 students meet the project's At-Risk criteria.
+- Average attendance is 75.60%.
+
+========================================
+END OF REPORT
+========================================

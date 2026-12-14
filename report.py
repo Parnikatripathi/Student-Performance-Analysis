@@ -1,41 +1,88 @@
 
 import pandas as pd
+import os
 
+# Load cleaned dataset
 df = pd.read_csv("outputs/cleaned_students.csv")
 
-with open("outputs/student_analysis_report.txt", "w") as file:
+os.makedirs("outputs", exist_ok=True)
 
-    file.write("STUDENT PERFORMANCE ANALYSIS REPORT\n")
-    file.write("=" * 40 + "\n\n")
+# Calculate key metrics
+total_students = len(df)
+average_percentage = df["Percentage"].mean()
+average_attendance = df["Attendance"].mean()
 
-    file.write(f"Total Students: {len(df)}\n")
+topper = df.loc[df["Percentage"].idxmax()]
 
-    file.write(
-        f"Average Percentage: {df['Percentage'].mean():.2f}%\n"
-    )
+at_risk = (df["Student_Status"] == "At Risk").sum()
+good_students = (df["Student_Status"] == "Good").sum()
 
-    file.write(
-        f"Highest Percentage: {df['Percentage'].max():.2f}%\n"
-    )
+subject_averages = df[
+    ["Math", "Science", "English"]
+].mean()
 
-    file.write(
-        f"Average Attendance: {df['Attendance'].mean():.2f}%\n"
-    )
+grade_distribution = df["Grade"].value_counts().sort_index()
 
-    file.write("\nSubject Wise Average Marks:\n")
+study_analysis = df.groupby("Study_Category")[
+    "Percentage"
+].mean()
 
-    for subject in ["Math", "Science", "English"]:
-        file.write(
-            f"{subject}: {df[subject].mean():.2f}\n"
-        )
+# Generate report
+report = f"""
+========================================
+STUDENT PERFORMANCE ANALYSIS REPORT
+========================================
 
-    topper = df.loc[df["Percentage"].idxmax()]
+1. GENERAL INFORMATION
 
-    file.write(f"\nTopper: {topper['Name']}\n")
-    file.write(f"Topper Percentage: {topper['Percentage']:.2f}%\n")
+Total Students: {total_students}
+Average Percentage: {average_percentage:.2f}%
+Average Attendance: {average_attendance:.2f}%
 
-    file.write("\nPass/Fail Count:\n")
+2. TOP PERFORMER
 
-    file.write(df["Result"].value_counts().to_string())
+Student Name: {topper['Name']}
+Percentage: {topper['Percentage']:.2f}%
+Grade: {topper['Grade']}
 
-print("Final Analysis Report Generated!")
+3. SUBJECT-WISE AVERAGE MARKS
+
+Mathematics: {subject_averages['Math']:.2f}
+Science: {subject_averages['Science']:.2f}
+English: {subject_averages['English']:.2f}
+
+4. GRADE DISTRIBUTION
+
+{grade_distribution.to_string()}
+
+5. STUDENT SUPPORT STATUS
+
+At-Risk Students: {at_risk}
+Good Students: {good_students}
+
+6. STUDY CATEGORY ANALYSIS
+
+{study_analysis.round(2).to_string()}
+
+7. FINAL OBSERVATIONS
+
+- The dataset contains {total_students} student records.
+- The highest percentage is {topper['Percentage']:.2f}%.
+- {at_risk} students meet the project's At-Risk criteria.
+- Average attendance is {average_attendance:.2f}%.
+
+========================================
+END OF REPORT
+========================================
+"""
+
+# Save report
+with open(
+    "outputs/student_analysis_report.txt",
+    "w",
+    encoding="utf-8"
+) as file:
+    file.write(report)
+
+print("Analysis Report Generated Successfully!")
+print(report)
