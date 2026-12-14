@@ -86,7 +86,9 @@ python report.py
 - Compared subject-wise average marks.
 - Examined study categories and student support status.
 - Generated six dashboard visualizations.
+## Dashboard Preview
 
+![Student Performance Dashboard](outputs/student_dashboard.png)
 ## Output
 The project generates:
 - Cleaned student dataset
